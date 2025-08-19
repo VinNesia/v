@@ -3,9 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Embed Donghua - Battle Through the Heavens</title>
+    <title>Renegade Immortal Episode 01 - Embed Video</title>
     <style>
-        /* CSS untuk tampilan responsif */
         body {
             margin: 0;
             padding: 0;
@@ -19,7 +18,7 @@
 
         .video-container {
             width: 100%;
-            max-width: 800px; /* Lebar maksimum video */
+            max-width: 800px;
             margin: 20px auto;
             padding: 20px;
             background-color: white;
@@ -27,20 +26,21 @@
             border-radius: 8px;
         }
 
-        .iframely-responsive {
+        .video-embed {
             position: relative;
-            width: 100%;
+            padding-bottom: 56.25%; /* Rasio 16:9 */
             height: 0;
-            padding-bottom: 56.25%; /* Rasio 16:9 untuk video */
+            overflow: hidden;
         }
 
-        .iframely-responsive iframe {
+        .video-embed iframe {
+            width: 100%;
+            height: 100%;
             position: absolute;
             top: 0;
             left: 0;
-            width: 100%;
-            height: 100%;
             border: none;
+            overflow: hidden;
         }
 
         h1 {
@@ -50,7 +50,6 @@
             margin-bottom: 20px;
         }
 
-        /* Responsif untuk layar kecil */
         @media (max-width: 600px) {
             .video-container {
                 padding: 10px;
@@ -65,28 +64,23 @@
 </head>
 <body>
     <div class="video-container">
-        <h1>Battle Through the Heavens Season 5 Episode 160</h1>
-        <!-- Kode embed dari Iframely -->
-        <div class="iframely-embed">
-            <div class="iframely-responsive">
-                <a href="https://anichin.cafe/battle-through-the-heavens-season-5-episode-160-subtitle-indonesia/" data-iframely-url="//iframely.net/WG4vmIg2?theme=light"></a>
-            </div>
+        <h1>Renegade Immortal Episode 01</h1>
+        <div class="video-embed">
+            <iframe src="https://geo.dailymotion.com/player.html?video=x9ohteg"
+                allowfullscreen
+                title="Dailymotion Video Player"
+                allow="web-share">
+            </iframe>
         </div>
     </div>
 
-    <!-- Script Iframely untuk memuat embed -->
-    <script async src="//iframely.net/embed.js"></script>
-
-    <!-- JavaScript untuk memastikan embed dimuat dengan benar -->
     <script>
         document.addEventListener('DOMContentLoaded', function () {
-            // Cek apakah Iframely berhasil memuat iframe
-            const iframelyContainer = document.querySelector('.iframely-responsive');
-            if (iframelyContainer) {
-                console.log('Iframely embed loaded successfully');
+            const iframe = document.querySelector('.video-embed iframe');
+            if (iframe) {
+                console.log('Video embed loaded successfully');
             } else {
-                console.error('Iframely embed failed to load');
-                // Tambahan: Tampilkan pesan kesalahan di halaman jika perlu
+                console.error('Video embed failed to load');
                 const errorMessage = document.createElement('p');
                 errorMessage.style.color = 'red';
                 errorMessage.textContent = 'Gagal memuat video. Coba refresh halaman atau periksa koneksi Anda.';
